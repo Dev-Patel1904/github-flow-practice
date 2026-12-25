@@ -12,6 +12,16 @@ function addTask() {
 
    li.textContent = input.value;
 
+   const deleteButton = document.createElement('button');
+
+   deleteButton.textContent = 'Delete';
+
+   deleteButton.onclick = function () {
+      li.remove();
+   };
+
+   li.appendChild(deleteButton);
+
    document.getElementById('taskList').appendChild(li);
 
    input.value = '';
