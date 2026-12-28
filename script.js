@@ -27,3 +27,12 @@ function addTask() {
 
    input.value = '';
 }
+
+function updateTaskCounter() {
+   const taskList = document.querySelector("#taskList");
+   const counter = document.querySelector("#taskCounter");
+
+   if (taskList && counter) {
+      counter.textContent = `Total Tasks: ${taskList.children.length}`;
+   }
+}
