@@ -17,6 +17,7 @@ function addTask() {
    deleteButton.textContent = 'Delete';
 
    deleteButton.onclick = function () {
+      alert('Are you sure you want to delete this item?');
       li.remove();
    };
 
