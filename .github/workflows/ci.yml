@@ -22,7 +22,7 @@ jobs:
         run: |
           test -f index.html
           test -f style.css
-          test -f missing-file.js
+          test -f script.js
 
       - name: Show success message
         run: echo "Task Manager project files found successfully!"
