@@ -1,10 +1,208 @@
+:root {
+    --background: #eef2ff;
+    --surface: rgba(255, 255, 255, 0.92);
+    --surface-strong: #ffffff;
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --text: #172033;
+    --muted: #68748a;
+    --border: #dfe5ef;
+    --danger: #dc2626;
+    --danger-soft: #fee2e2;
+    --shadow: 0 20px 50px rgba(51, 65, 85, 0.14);
+}
+
+* {
+    box-sizing: border-box;
+}
+
 body {
-    font-family: Arial, sans-serif;
-    background: #f1f5f9;
+    min-height: 100vh;
+    margin: 0;
+    padding: 64px 20px; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--text);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacFont, "Segoe UI", sans-serif;
     text-align: center;
-    padding: 50px;
+    background:
+        radial-gradient(circle at top left, rgba(96, 165, 250, 0.24), transparent 32rem),
+        radial-gradient(circle at bottom right, rgba(167, 139, 250, 0.18), transparent 28rem),
+        var(--background);
 }
 
 h1 {
-    color: #2563eb;
+    margin: 0 0 8px;
+    color: #1e3a8a;
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    line-height: 1.08;
+    letter-spacing: -0.04em;
+}
+
+body > p {
+    margin: 4px 0;
+    color: var(--muted);
+}
+
+body > p:nth-of-type(1) {
+    font-size: 1.08rem;
+}
+
+body > p:nth-of-type(2) {
+    margin-bottom: 28px;
+    color: #4f5d75;
+}
+
+body > div {
+    width: min(680px, 100%);
+    margin-top: 8px;
+    padding: 32px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 24px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(14px);
+}
+
+h2 {
+    margin: 0 0 20px;
+    font-size: 1.35rem;
+    letter-spacing: -0.02em;
+}
+
+#taskInput {
+    width: 100%;
+    min-height: 50px;
+    padding: 13px 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    outline: none;
+    color: var(--text);
+    background: var(--surface-strong);
+    font: inherit;
+    transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+#taskInput::placeholder {
+    color: #99a2b3;
+}
+
+#taskInput:focus {
+    border-color: #93b4f9;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+}
+
+button {
+    border: 0;
+    border-radius: 10px;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+    transition: transform 150ms ease, box-shadow 150ms ease, background 150ms ease;
+}
+
+body > div > button {
+    min-height: 48px;
+    margin-top: 12px;
+    padding: 12px 22px;
+    color: #ffffff;
+    background: var(--primary);
+    box-shadow: 0 8px 18px rgba(37, 99, 235, 0.24);
+}
+
+body > div > button:hover {
+    background: var(--primary-dark);
+    box-shadow: 0 10px 22px rgba(37, 99, 235, 0.30);
+    transform: translateY(-1px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+button:focus-visible,
+#taskInput:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.22);
+    outline-offset: 2px;
+}
+
+#taskList {
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+    text-align: left;
+}
+
+#taskList:empty {
+    display: none;
+}
+
+#taskList li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 10px;
+    padding: 12px 12px 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface-strong);
+    box-shadow: 0 5px 14px rgba(51, 65, 85, 0.06);
+    overflow-wrap: anywhere;
+}
+
+#taskList li button {
+    flex: 0 0 auto;
+    padding: 8px 11px;
+    color: var(--danger);
+    background: var(--danger-soft);
+    font-size: 0.82rem;
+}
+
+#taskList li button:hover {
+    background: #fecaca;
+    transform: translateY(-1px);
+}
+
+@media (min-width: 560px) {
+    body > div {
+        padding: 36px;
+    }
+
+    #taskInput {
+        width: calc(100% - 132px);
+        margin-right: 8px;
+        vertical-align: middle;
+    }
+
+    body > div > button {
+        width: 120px;
+        margin-top: 0;
+        vertical-align: middle;
+    }
+}
+
+@media (max-width: 559px) {
+    body {
+        padding: 36px 14px;
+    }
+
+    body > div {
+        padding: 24px 18px;
+        border-radius: 18px;
+    }
+
+    body > div > button {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
 }
