@@ -19,6 +19,7 @@ function addTask() {
    deleteButton.onclick = function () {
       alert('Are you sure you want to delete this item?');
       li.remove();
+      updateTaskCounter();
    };
 
    li.appendChild(deleteButton);
@@ -26,6 +27,7 @@ function addTask() {
    document.getElementById('taskList').appendChild(li);
 
    input.value = '';
+   updateTaskCounter();
 }
 
 function updateTaskCounter() {
