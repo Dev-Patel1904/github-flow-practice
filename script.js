@@ -10,7 +10,10 @@ function addTask() {
 
    const li = document.createElement('li');
 
-   li.textContent = input.value;
+   const taskText = document.createElement('span');
+   taskText.textContent = input.value;
+
+   li.appendChild(taskText);
 
    const deleteButton = document.createElement('button');
 
@@ -22,6 +25,28 @@ function addTask() {
       updateTaskCounter();
    };
 
+   const editButton = document.createElement('button');
+
+   editButton.textContent = 'Edit';
+
+   editButton.onclick = function () {
+      const currentTask = taskText.textContent;
+
+      const updatedTask = prompt('Edit your task:', currentTask);
+
+      if (updatedTask === null) {
+         return;
+      }
+
+      if (updatedTask.trim() === '') {
+         alert('Task cannot be empty');
+         return;
+      }
+
+      taskText.textContent = updatedTask.trim();
+   };
+
+   li.appendChild(editButton);
    li.appendChild(deleteButton);
 
    document.getElementById('taskList').appendChild(li);
